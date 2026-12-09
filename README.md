@@ -4,7 +4,7 @@
 
 Fast incremental `rsync` deployment over SSH, with independent releases, atomic `current` switching, rollback hooks, and persistent shared files. **Rsync Deploy with Releases and Rollback** deploys prebuilt files; it does not build your application.
 
-This Action is published from [`sanwv/deploy-action`](https://github.com/sanwv/deploy-action).
+This Action is published from [`zy-pub/deploy-action`](https://github.com/zy-pub/deploy-action).
 
 ## Features
 
@@ -36,9 +36,9 @@ New release files belong to the SSH deployment user and use its default group (o
 
 Before the symlink switch, a failed deployment leaves `current` pointing to the previous release. For an atomic switch, `target/current` and `target/releases` must be on the same filesystem.
 
-## Roll back with `sanwv/rollback-action`
+## Roll back with `zy-pub/rollback-action`
 
-Use [`sanwv/rollback-action`](https://github.com/sanwv/rollback-action) to manually switch `current` to a retained release. The deploy Action creates releases and applies the `releases_to_keep` retention policy; the rollback Action selects an existing release and switches the symlink without uploading or deleting release files.
+Use [`zy-pub/rollback-action`](https://github.com/zy-pub/rollback-action) to manually switch `current` to a retained release. The deploy Action creates releases and applies the `releases_to_keep` retention policy; the rollback Action selects an existing release and switches the symlink without uploading or deleting release files.
 
 Both Actions use the same remote lock, `<target>/.deploy.lock`, so activation, pruning, and rollback are serialized on the server. Deployment and rollback workflows should also use the same GitHub Actions concurrency group for the target environment. Keep enough releases with `releases_to_keep` to cover the rollback depth you need; a pruned release cannot be restored by rollback.
 
@@ -59,7 +59,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: production
     steps:
-      - uses: sanwv/rollback-action@v2
+      - uses: zy-pub/rollback-action@v2
         with:
           ssh_private_key: ${{ secrets.SSH_PRIVATE_KEY }}
           ssh_known_hosts: ${{ secrets.SSH_KNOWN_HOSTS }}
@@ -68,7 +68,7 @@ jobs:
           steps: 1
 ```
 
-See the [rollback Action documentation](https://github.com/sanwv/rollback-action#readme) for exact-release selection, multiple rollback steps, hooks, and failure behavior.
+See the [rollback Action documentation](https://github.com/zy-pub/rollback-action#readme) for exact-release selection, multiple rollback steps, hooks, and failure behavior.
 
 ## Quick start
 
@@ -107,7 +107,7 @@ jobs:
           npm run build
 
       - name: Deploy
-        uses: sanwv/deploy-action@v2
+        uses: zy-pub/deploy-action@v2
         with:
           ssh_private_key: ${{ secrets.SSH_PRIVATE_KEY }}
           # Optional: without this input, SSH uses StrictHostKeyChecking=accept-new.
@@ -128,7 +128,7 @@ Use `shared_items` for data that must persist across releases, such as user uplo
 
 ```yaml
       - name: Deploy
-        uses: sanwv/deploy-action@v2
+        uses: zy-pub/deploy-action@v2
         with:
           # Other required inputs omitted for brevity.
           shared_items: |

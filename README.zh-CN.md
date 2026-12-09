@@ -4,7 +4,7 @@
 
 通过 SSH 和 `rsync` 快速增量发布已构建文件，并以独立 release、原子切换 `current`、失败回退和持久 shared 文件管理版本。**Rsync Deploy with Releases and Rollback** 不负责构建应用。
 
-本 Action 发布于 [`sanwv/deploy-action`](https://github.com/sanwv/deploy-action)。
+本 Action 发布于 [`zy-pub/deploy-action`](https://github.com/zy-pub/deploy-action)。
 
 ## 功能
 
@@ -36,9 +36,9 @@
 
 切换符号链接前发生错误时，`current` 仍指向上一个版本。为保证原子切换，`target/current` 和 `target/releases` 必须位于同一个文件系统。
 
-## 使用 `sanwv/rollback-action` 回退
+## 使用 `zy-pub/rollback-action` 回退
 
-可以使用配套的 [`sanwv/rollback-action`](https://github.com/sanwv/rollback-action) 将 `current` 手动切换到仍保留的 release。部署 Action 负责创建 release 并根据 `releases_to_keep` 清理旧版本；回退 Action 选择已有版本并切换符号链接，不会上传代码或删除 release。
+可以使用配套的 [`zy-pub/rollback-action`](https://github.com/zy-pub/rollback-action) 将 `current` 手动切换到仍保留的 release。部署 Action 负责创建 release 并根据 `releases_to_keep` 清理旧版本；回退 Action 选择已有版本并切换符号链接，不会上传代码或删除 release。
 
 两个 Action 在服务器上共用 `<target>/.deploy.lock`，因此激活、清理和回退会串行执行。部署与回退工作流还应使用相同的 GitHub Actions concurrency group。请通过 `releases_to_keep` 保留所需回退深度的版本；已经清理的 release 无法由回退 Action 恢复。
 
@@ -59,7 +59,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: production
     steps:
-      - uses: sanwv/rollback-action@v2
+      - uses: zy-pub/rollback-action@v2
         with:
           ssh_private_key: ${{ secrets.SSH_PRIVATE_KEY }}
           ssh_known_hosts: ${{ secrets.SSH_KNOWN_HOSTS }}
@@ -68,7 +68,7 @@ jobs:
           steps: 1
 ```
 
-精确指定 release、多次回退、钩子和失败处理方式见[回退 Action 文档](https://github.com/sanwv/rollback-action#readme)。
+精确指定 release、多次回退、钩子和失败处理方式见[回退 Action 文档](https://github.com/zy-pub/rollback-action#readme)。
 
 ## 快速开始
 
@@ -107,7 +107,7 @@ jobs:
           npm run build
 
       - name: Deploy
-        uses: sanwv/deploy-action@v2
+        uses: zy-pub/deploy-action@v2
         with:
           ssh_private_key: ${{ secrets.SSH_PRIVATE_KEY }}
           # 可选：省略时 SSH 使用 StrictHostKeyChecking=accept-new。
@@ -128,7 +128,7 @@ jobs:
 
 ```yaml
       - name: Deploy
-        uses: sanwv/deploy-action@v2
+        uses: zy-pub/deploy-action@v2
         with:
           # 为简洁起见，省略其他必填参数。
           shared_items: |
